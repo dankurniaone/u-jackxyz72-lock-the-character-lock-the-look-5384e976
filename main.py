@@ -1,10 +1,9 @@
 import os
 
-ENTRY = """1)Sheet:front/3-4/profile/back,6 faces(neutral,joy,fear,anger,shock,sleepy),3 poses,grey bg,seed4217.Anchors:Pippa,9,round face,3 L-cheek freckles,teal bob,blunt fringe,amber eyes,4.5-head,mustard coat#E8A812,red scarf,navy shorts,white boots,satchel.LoRA 20 crops(pippa9,w.8)or sheet ref always.
-2)Prompt:'[anchors verbatim]+[action]+[place/props]+[cam WS/MS/CU,angle,move]+[light time+dir]+[2D cel,bold outline,flat colour]' Neg:'outfit/hair swap,extra fingers,morph,blur,text'.Seed4217+shot#;wardrobe/props/bg lock;end-frame N=start-ref N+1,cut on action.
-3)Voice:1 TTS preset,girl9,bright,lisp,150wpm,pitch+2,stable.65;lines first,<=12w,0.3s gaps.Lip-sync to wave,check p/b/m.Amb.-28dB,music-20 duck-6 under voice,SFX on contact;mix-14LUFS,-1dBTP.
-4)Reject drift/flicker/limbs(vs sheet):motion.4,ref-w.9,seed+1.Denoise>upscale2x1080p>12-24fps interpolate.Export H264 16Mbps,AAC320k.
-5)Fix:drift>profile ref;colour>hex;lips late>audio-80ms;flicker>seed+denoise;voice>same preset,never re-clone."""
+ENTRY = """1)Sheet:front/3-4/profile/back same-h,6faces neu/joy/fear/mad/shock/sleep,hands/boots,grey bg.Anchors:Pippa,9,round face,3 L-cheek freckles,teal bob#0E7C86,blunt fringe,amber eyes,4.5-head,mustard coat#E8A812,red scarf#D64541,navy shorts,white boots,satchel.LoRA20 cap.crops(pippa9,w.8)/ref.9.
+2)16:9,5s,24fps,CFG6:'[anchors verbatim]+[1action]+[place/props]+[WS/MS/CU,angle,slow push/pan]+[light time/dir]+[2D cel,bold outline,flat]'Neg:'outfit/hair swap,extra fingers,morph,text'.Seed4217+shot#;lock outfit/props/bg,log shots;end=start next,match/J-cut.
+3)Voice:1 TTS preset,girl9,lisp,150wpm,pitch+2,stable.65;lines first,<=12w,0.3s gaps.Lip-sync wave,check p/b/m.Amb loop/xfade-28dB,music90bpm-20 duck-6,SFX frame-hit,room verb;mix-14LUFS,-1dBTP.
+4)QC q12f vs sheet/hex;reject drift/flicker/limbs/hands:motion.4,ref.9,seed+1.Fix:drift>profile,colour>hex,bg>locked plate,style>cel ref,lips>-80ms,voice>preset.Denoise>2x upscale1080p>12-24fps interp,edge-check;export Rec709 H264 16Mbps,AAC320k."""
 
 
 def main():
