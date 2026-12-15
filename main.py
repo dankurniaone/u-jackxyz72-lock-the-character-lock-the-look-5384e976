@@ -1,23 +1,29 @@
-#!/usr/bin/env python3
-"""Lock the Character, Lock the Look - round 2 formula."""
 import os
 
-ENTRY = """LOCKED CHARACTER - swap only [NAME]+[LOOK].
-1 REF: [NAME] ([LOOK]) front/side/back + 6 expressions, flat light; save REF.png. Anchors verbatim every shot, never paraphrased: face, hair, outfit, palette hex, proportions, signature prop.
-2 SHOT: "[anchors], [action], [wide/medium/close, lens, move], [lighting], [style], seed 42, ref REF.png, weight 0.8". Negative: new face, extra fingers, outfit change, text, watermark.
-3 CONTINUITY: same seed/ref/weight; wardrobe, prop, bg locked unless script says; last frame shot N = first of N+1; 4 takes/shot, keep takes matching REF at thumbnail.
-4 SOUND: clone one voice (age, accent, 150 wpm, pitch), reuse always; max 12 words/shot; lip-sync to voice first, ambience -18dB, music -24dB, SFX on beats.
-5 QC: upscale 2x, 24->48fps pans only, deflicker; fix morphs by regenerating, never painting; export 1080x1920 12Mbps.
-FIX: face drift->raise weight, cut motion; outfit swap->outfit anchor first; voice shift->same clone/settings; flicker->lower cfg."""
+TEXT = (
+    "NEVER RECAST THE ACTOR. CHANGE ONLY THE SET. "
+    "Paste this lock verbatim every prompt: "
+    "'[Name], [age], [face shape], [skin tone], [hair: colour, length, part side], "
+    "[one permanent mark + side], [eye colour], [build], wearing [signature outfit + colours].' "
+    "Then ONE scene line: 'Now: [place], [action], [light], [camera distance].' "
+    "Attach 3 references in order: face front, face 3/4, full body in signature outfit. "
+    "Tell the model: 'Image 1 identity, 2 angle, 3 wardrobe. Copy the person, not the pose.' "
+    "Example: 'Mara Voss, 34, square jaw, warm brown skin, black bob parted left, "
+    "mole under right eye, amber eyes, athletic build, wearing a rust-red coat over a cream turtleneck.' "
+    "Scene: 'Now: rainy market, buying oranges, dawn light, medium shot.' "
+    "Audit: mole side, hair part, coat colour, age, face shape. "
+    "One mismatch = reject, rerun same prompt. "
+    "Never fix drift with adjectives; adjectives recast her. "
+    "The lock is the actor; the scene is her only door."
+)
 
 
 def main():
-    assert 1 <= len(ENTRY) <= 1000, "entry outside 1-1000 char gate"
-    assert ENTRY.strip() and "  " not in ENTRY
+    assert 1 <= len(TEXT) <= 1000 and "\n" not in TEXT and "  " not in TEXT
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+        f.write(TEXT)
 
 
 if __name__ == "__main__":
